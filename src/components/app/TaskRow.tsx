@@ -18,7 +18,7 @@ export function TaskRow({ task, project, deletable = true }: { task: Task; proje
         <div className="flex items-center gap-3 py-2">
           <button
             type="button" role="checkbox" aria-checked={done} aria-label={`Tandai ${task.title}`} onClick={() => actions.toggleTask(task.id)}
-            className={cn('press relative grid size-5 shrink-0 place-items-center rounded border before:absolute before:-inset-3 before:content-[\'\']', done ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}
+            className={cn('press relative grid size-5 shrink-0 place-items-center rounded border before:absolute before:-inset-[13px] before:content-[\'\']', done ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}
           >{done && <Check className="size-3.5" />}</button>
           <div className="min-w-0 flex-1">
             <p className={cn('truncate text-sm', done && 'text-muted-foreground line-through')}>{task.title}</p>

@@ -43,6 +43,9 @@ Not only icon buttons: a bare `<button className="text-xs text-indigo-600">+ Jad
 - Remaining exceptions are full-width menu rows (`role="menuitem"`), which are already large.
 - Audit command: `grep -rn "<button" src | grep -v press` and review every hit.
 
+## Pitfall: borders shrink the pseudo-element hit area
+An absolutely positioned `::before` is positioned against the element's **padding box**, so a 1px border (even `border-transparent`) reduces the result by 2px per axis. `size-8` (32px) with `before:-inset-1.5` (6px) is only 42px, not 44. Compute `inset = (44 − (size − 2 × border)) / 2`: 32px → `-inset-[7px]`, 40px → `-inset-[3px]`, 24px → `-inset-[11px]`, 20px bordered checkbox → `-inset-[13px]`. Always **measure** instead of trusting arithmetic: for each control take `max(getBoundingClientRect(), parseFloat(getComputedStyle(el, '::before').width) + 2 × border)` in the browser and flag anything under 44.
+
 ## Notes
 - Don't enlarge the icon to reach 44px; enlarge the button.
 - If the visible chrome (background/border) should stay small, keep the 44px hit area but draw the visual smaller (e.g. pseudo-element for the hit area, same technique as `interaction-hit-areas.md`).

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useTheme } from 'next-themes'
 import { Moon, Plus } from 'lucide-react'
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
 import { allNav } from './nav'
 
 /** ⌘K / Ctrl+K opens it; "g" then a letter jumps to a page (see nav.ts keys). */
@@ -33,6 +33,7 @@ export function CommandPalette({ open, onOpenChange, onNewTask }: { open: boolea
   return (
     <>
       <CommandDialog open={open} onOpenChange={onOpenChange} title="Perintah" description="Cari halaman atau aksi" className="sm:max-w-lg">
+        <Command>
         <CommandInput placeholder="Cari halaman atau aksi…" />
         <CommandList>
           <CommandEmpty>Tidak ada hasil.</CommandEmpty>
@@ -48,6 +49,7 @@ export function CommandPalette({ open, onOpenChange, onNewTask }: { open: boolea
             <CommandItem value="Ganti tema" onSelect={() => run(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'))}><Moon /> Ganti tema</CommandItem>
           </CommandGroup>
         </CommandList>
+        </Command>
       </CommandDialog>
       {pendingG && <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-popover px-3 py-2 text-sm shadow-raised ring-1 ring-foreground/10">g … lalu r, p, b, t, i, l, atau s</div>}
     </>

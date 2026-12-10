@@ -69,7 +69,7 @@ export default function ProjectsPage() {
                 <TableCell className="max-w-xs"><p className="truncate font-medium">{p.name}</p><p className="truncate text-xs text-muted-foreground">{p.summary}</p></TableCell>
                 <TableCell><StateBadge state={p.state} /></TableCell>
                 <TableCell className="w-44"><div className="flex items-center gap-3"><Progress value={p.progress} className="flex-1" /><span className="w-9 text-right text-xs tabular-nums text-muted-foreground">{p.progress}%</span></div></TableCell>
-                <TableCell><div className="flex -space-x-1.5">{p.members.slice(0, 4).map(m => <MemberAvatar key={m} id={m} className="ring-2 ring-card" />)}</div></TableCell>
+                <TableCell><div className="flex -space-x-1">{p.members.slice(0, 4).map(m => <MemberAvatar key={m} id={m} className="ring-2 ring-card" />)}</div></TableCell>
                 <TableCell className="tabular-nums">{fmtDate(p.due)}</TableCell>
                 <TableCell><Button variant="ghost" size="icon-sm" aria-label={`Hapus ${p.name}`} className="text-muted-foreground hover:text-destructive" onClick={() => actions.deleteProject(p.id)}><Trash2 /></Button></TableCell>
               </TableRow>
