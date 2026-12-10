@@ -15,7 +15,7 @@ export function ProfileMenu() {
 
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen(o => !o)} aria-label="Menu profil" aria-haspopup="menu" aria-expanded={open} className="rounded-full focus:outline-2 focus:outline-indigo-500"><Avatar name={settings.name} /></button>
+      <button onClick={() => setOpen(o => !o)} aria-label="Menu profil" aria-haspopup="menu" aria-expanded={open} className="press rounded-full focus:outline-2 focus:outline-indigo-500"><Avatar name={settings.name} /></button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-2 shadow-raised dark:border-zinc-700 dark:bg-zinc-800">
           <div className="mb-1 flex items-center gap-3 border-b border-slate-100 px-3 pb-3 pt-2 dark:border-zinc-700">

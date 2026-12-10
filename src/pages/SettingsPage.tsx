@@ -40,10 +40,22 @@ export default function SettingsPage() {
           {row('Ringkasan mingguan', 'Laporan pipeline setiap Senin.', settings.notifyDigest, v => actions.updateSettings({ notifyDigest: v }))}
         </div></Card>
         <Card title="Data">
-          <p className="mb-3 text-sm text-slate-500">Semua perubahan tersimpan di browser ini. Kembalikan ke data contoh awal kapan saja.</p>
-          {confirm
-            ? <span className="flex items-center gap-2 text-sm">Semua perubahan akan hilang. Lanjut?<Button variant="danger" onClick={() => { actions.resetData(); setConfirm(false); setName('Gunawan Admin'); setEmail('admin@klienkita.id') }}>Ya, reset</Button><Button variant="ghost" onClick={() => setConfirm(false)}>Batal</Button></span>
-            : <Button variant="ghost" onClick={() => setConfirm(true)}>Reset data contoh</Button>}
+          <div className="relative overflow-hidden rounded-lg border border-rose-200 p-4 dark:border-rose-500/30">
+            <div aria-hidden className="pattern pattern-diagonal pattern-fade-end [--pat-line:var(--pat-danger)] [--pat-size:8px]" />
+            <div className="relative flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-48 flex-1">
+                <h3 className="text-sm font-semibold">Reset data</h3>
+                <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">{confirm ? 'Semua perubahan akan hilang. Lanjut?' : 'Semua perubahan tersimpan di browser ini. Kembalikan ke data contoh awal kapan saja.'}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                {confirm && <Button variant="ghost" onClick={() => setConfirm(false)}>Batal</Button>}
+                <Button variant="danger" onClick={() => {
+                  if (!confirm) return setConfirm(true)
+                  actions.resetData(); setConfirm(false); setName('Gunawan Admin'); setEmail('admin@klienkita.id')
+                }}>{confirm ? 'Ya, reset' : 'Reset data contoh'}</Button>
+              </div>
+            </div>
+          </div>
         </Card>
       </div>
     </>

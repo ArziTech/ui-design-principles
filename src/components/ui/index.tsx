@@ -115,15 +115,23 @@ const variants = {
   primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
   ghost: 'border border-slate-200 hover:bg-slate-100 dark:border-zinc-700 dark:hover:bg-zinc-800',
   danger: 'bg-rose-600 text-white hover:bg-rose-700',
+  text: 'text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-500/10',
+  dangerText: 'text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10',
+  quiet: 'hover:bg-slate-100 dark:hover:bg-white/10',
 }
-export function Button({ variant = 'primary', className = '', ...p }: { variant?: keyof typeof variants } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type="button" {...p} className={`press inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-50 ${variants[variant]} ${className}`} />
+// `sm` stays visually compact but its hit area is extended to 44px tall via ::before (see tap-target-size.md)
+const sizes = {
+  md: 'px-3 py-2 text-sm',
+  sm: 'relative h-8 px-2.5 text-xs before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[\'\']',
+}
+export function Button({ variant = 'primary', size = 'md', className = '', ...p }: { variant?: keyof typeof variants; size?: keyof typeof sizes } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type="button" {...p} className={`press inline-flex items-center justify-center gap-1.5 rounded-lg font-medium disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${className}`} />
 }
 
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-zinc-700'}`}>
+      className={`press relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-zinc-700'}`}>
       <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-5' : ''}`} />
     </button>
   )

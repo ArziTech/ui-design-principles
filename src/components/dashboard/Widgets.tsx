@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CalendarClock, Check, Mail, Phone, Plus, Trash2, Trophy, Video } from 'lucide-react'
-import { Avatar, Badge, Card, ProgressBar } from '../ui'
+import { Avatar, Badge, Button, Card, ProgressBar } from '../ui'
 import { activities, leaderboard, type Task } from '../../data/mock'
 import { ScheduleDrawer } from '../forms/ScheduleDrawer'
 import { useCrm } from '../../store/crm'
@@ -76,7 +76,7 @@ export function UpcomingMeetings() {
   const { meetings } = useCrm()
   const [open, setOpen] = useState(false)
   return (
-    <Card title="Agenda" action={<button onClick={() => setOpen(true)} className="flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-300"><Plus size={14} />Jadwalkan</button>}>
+    <Card title="Agenda" action={<Button variant="text" size="sm" onClick={() => setOpen(true)}><Plus size={14} />Jadwalkan</Button>}>
       <ul className="space-y-3">
         {meetings.map(m => (
           <li key={m.id} className="flex items-center gap-3 rounded-lg border border-slate-100 p-3 dark:border-zinc-800">

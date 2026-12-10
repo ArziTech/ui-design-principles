@@ -59,7 +59,12 @@ export function PipelineBoard() {
                     </select>
                   </DealCard>
                 ))}
-                {list.length === 0 && <p className="px-1 py-3 text-xs text-slate-400">Seret deal ke sini</p>}
+                {list.length === 0 && (
+                  <div className="relative overflow-hidden rounded border border-dashed border-slate-300 px-3 py-4 text-xs text-slate-400 dark:border-zinc-700">
+                    <div aria-hidden className="pattern pattern-diagonal pattern-fade-ellipse [--pat-size:8px]" />
+                    <span className="relative">Seret deal ke sini</span>
+                  </div>
+                )}
               </div>
             </Column>
           )

@@ -34,6 +34,15 @@ Shortcut that works for any icon size: `size-11 inline-grid place-items-center` 
 - Anything absolutely positioned relative to the old small button (e.g. a notification badge at `-right-0.5 -top-0.5`) now sits at the corner of the *44px* box. Re-anchor it to the icon (`right-1 top-1`).
 - Close buttons in modal/drawer headers and "add"/"delete" icons in dense lists are the usual offenders; grep for `<button` containing only an icon (`size={14..20}`).
 
+## Text buttons and inline actions count too
+Not only icon buttons: a bare `<button className="text-xs text-indigo-600">+ Jadwalkan</button>` (text/inline actions in card headers, table headers, pagination, menu footers) has no padding, no hover surface, no press feedback and a tiny hit area. It looks unfinished next to real buttons.
+- **Never style a one-off `<button>` for an action.** Route every button through the shared `Button` component (`src/components/ui/index.tsx`) so it gets the same press feedback, hover surface, disabled state, focus ring, and size rules. A new variant is better than a new ad-hoc class string.
+- Variants: `primary`, `ghost` (bordered), `danger`, `text` (accent, borderless), `dangerText`, `quiet` (inherits color, hover surface only). Sizes: `md`, `sm`.
+- `sm` is visually compact (`h-8`) but extends its hit area to 44px tall with a `::before` (`-inset-y-1.5`, `-inset-x-1`) so neighbours with `gap-2` don't overlap. Use it in dense places (card headers, table headers, pagination).
+- Align text-only buttons optically with neighbouring text using a negative margin equal to their horizontal padding (`-ml-2.5` in table headers).
+- Remaining exceptions are full-width menu rows (`role="menuitem"`), which are already large.
+- Audit command: `grep -rn "<button" src | grep -v press` and review every hit.
+
 ## Notes
 - Don't enlarge the icon to reach 44px; enlarge the button.
 - If the visible chrome (background/border) should stay small, keep the 44px hit area but draw the visual smaller (e.g. pseudo-element for the hit area, same technique as `interaction-hit-areas.md`).

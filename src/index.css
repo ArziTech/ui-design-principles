@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root { --raised: 0 24px 48px -12px #00000026, 0 2px 4px #0000001a, inset 0 1px 0 #ffffffcc; --grid: #e5e7eb; --axis: #6b7280; --tip-bg: #fff; --tip-bd: #e5e7eb; --tip-fg: #111827; }
-.dark { --raised: 0 24px 48px -12px #00000073, 0 2px 4px #00000099, inset 0 1px 0 #ffffff14; --grid: #27272a; --axis: #a1a1aa; --tip-bg: #18181b; --tip-bd: #3f3f46; --tip-fg: #f4f4f5; }
+:root { --pat: rgb(100 116 139 / .22); --pat-danger: rgb(225 29 72 / .30); --raised: 0 24px 48px -12px #00000026, 0 2px 4px #0000001a, inset 0 1px 0 #ffffffcc; --grid: #e5e7eb; --axis: #6b7280; --tip-bg: #fff; --tip-bd: #e5e7eb; --tip-fg: #111827; }
+.dark { --pat: rgb(161 161 170 / .14); --pat-danger: rgb(244 63 94 / .24); --raised: 0 24px 48px -12px #00000073, 0 2px 4px #00000099, inset 0 1px 0 #ffffff14; --grid: #27272a; --axis: #a1a1aa; --tip-bg: #18181b; --tip-bd: #3f3f46; --tip-fg: #f4f4f5; }
 body { @apply bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased; font-family: system-ui, sans-serif; }
 
 @keyframes slide-in { from { transform: translateX(100%); } }
@@ -22,3 +22,15 @@ body { @apply bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 ant
 @keyframes row-in { from { grid-template-rows: 0fr; opacity: 0; } }
 .animate-row-in { animation: row-in .2s ease-out; }
 @utility shadow-raised { box-shadow: var(--raised); }
+
+/* Background patterns: decorative, aligned to the layout, faded (see references/background-patterns.md) */
+@layer components {
+  .pattern { position: absolute; inset: 0; pointer-events: none; --pat-size: 24px; --pat-line: var(--pat); background-size: var(--pat-size) var(--pat-size); background-position: var(--pat-x, 0) var(--pat-y, 0); }
+  .pattern-grid { background-image: linear-gradient(var(--pat-line) 1px, transparent 1px), linear-gradient(90deg, var(--pat-line) 1px, transparent 1px); }
+  .pattern-dots { background-image: radial-gradient(var(--pat-line) 1px, transparent 1.5px); }
+  .pattern-diagonal { background-image: repeating-linear-gradient(45deg, var(--pat-line) 0 1px, transparent 1px var(--pat-size)); background-size: auto; }
+  .pattern-fade-top { mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 15%, transparent 75%); }
+  .pattern-fade-end { mask-image: linear-gradient(to left, #000 10%, transparent 85%); }
+  .pattern-fade-start { mask-image: linear-gradient(to right, #000 10%, transparent 85%); }
+  .pattern-fade-ellipse { mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%); }
+}

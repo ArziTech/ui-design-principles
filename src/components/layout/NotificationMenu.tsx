@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Bell, CalendarClock, CheckSquare, Handshake, UserPlus } from 'lucide-react'
-import { Tabs } from '../ui'
+import { Button, Tabs } from '../ui'
 import { useClickOutside } from '../../hooks/useClickOutside'
 import { ago } from '../../lib/time'
 import { useCrm } from '../../store/crm'
@@ -46,8 +46,8 @@ export function NotificationMenu() {
             {list.length === 0 && <li className="px-3 py-10 text-center text-sm text-slate-400">{tab === 'Semua' ? 'Tidak ada notifikasi' : 'Semua sudah dibaca'}</li>}
           </ul>
           <div className="flex justify-between border-t border-slate-100 p-2 text-xs dark:border-zinc-700">
-            <button disabled={unread === 0} onClick={actions.readAllNotifs} className="rounded px-2 py-1 text-indigo-600 hover:bg-slate-100 disabled:opacity-40 dark:text-indigo-300 dark:hover:bg-zinc-700">Tandai semua dibaca</button>
-            <button disabled={notifs.length === 0} onClick={actions.clearNotifs} className="rounded px-2 py-1 text-rose-600 hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-zinc-700">Hapus semua</button>
+            <Button variant="text" size="sm" disabled={unread === 0} onClick={actions.readAllNotifs}>Tandai semua dibaca</Button>
+            <Button variant="dangerText" size="sm" disabled={notifs.length === 0} onClick={actions.clearNotifs}>Hapus semua</Button>
           </div>
         </div>
       )}

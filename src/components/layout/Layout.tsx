@@ -59,7 +59,10 @@ export function Layout() {
       <Sidebar open={menu} onClose={() => setMenu(false)} />
       <div className="lg:pl-60">
         <Topbar onMenu={() => setMenu(true)} onPalette={() => setPalette(true)} />
-        <main className="mx-auto max-w-7xl space-y-6 p-4 lg:p-6"><Outlet /></main>
+        <div className="relative mx-auto max-w-7xl">
+          <div aria-hidden className="pattern pattern-grid pattern-fade-top bottom-auto h-80 [--pat-size:16px] [--pat-x:var(--pat-size)] [--pat-y:var(--pat-size)] lg:[--pat-size:24px]" />
+          <main className="relative space-y-6 p-4 lg:p-6"><Outlet /></main>
+        </div>
       </div>
       <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} />
       {modal === 'deal' && <DealForm onClose={() => setModal(null)} />}

@@ -30,7 +30,7 @@ export function ScheduleDrawer({ onClose }: { onClose: () => void }) {
       <div role="radiogroup" aria-label="Waktu meeting" className="space-y-3">
         {slots.map(s => (
           <button key={s.id} role="radio" aria-checked={slot === s.id} onClick={() => setSlot(s.id)}
-            className={`flex w-full items-start justify-between rounded-2xl border p-4 text-left transition-colors ${slot === s.id ? 'border-indigo-400 bg-indigo-50 dark:border-zinc-600 dark:bg-zinc-800' : 'border-slate-200 hover:bg-slate-50 dark:border-zinc-800 dark:hover:bg-zinc-800/50'}`}>
+            className={`press flex w-full items-start justify-between rounded-2xl border p-4 text-left transition-colors ${slot === s.id ? 'border-indigo-400 bg-indigo-50 dark:border-zinc-600 dark:bg-zinc-800' : 'border-slate-200 hover:bg-slate-50 dark:border-zinc-800 dark:hover:bg-zinc-800/50'}`}>
             <span><span className="flex items-center gap-2 font-medium">{s.title}{s.badge && <Badge tone="blue">{s.badge}</Badge>}</span><span className="mt-1 block text-sm text-slate-500 dark:text-zinc-400">{s.desc}</span></span>
             <span className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${slot === s.id ? 'border-2 border-indigo-500' : 'bg-slate-200 dark:bg-zinc-700'}`}>{slot === s.id && <span className="h-2 w-2 rounded-full bg-indigo-500" />}</span>
           </button>

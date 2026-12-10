@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArrowUpDown } from 'lucide-react'
-import { Avatar, Badge, Card, stageTone } from '../ui'
+import { Avatar, Badge, Button, Card, stageTone } from '../ui'
 import { DealForm } from '../forms/DealForm'
 import { rupiah, type Deal } from '../../data/mock'
 import { useCrm } from '../../store/crm'
@@ -25,7 +25,7 @@ export function DealsTable({ pageSize = PAGE }: { pageSize?: number }) {
   const flip = useFlip(visible.map(d => d.id).join())
   const th = (label: string, key: Key) => (
     <th className="px-3 py-2 font-medium">
-      <button className="inline-flex items-center gap-1" onClick={() => setSort(s => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : -1 }))}>{label}<ArrowUpDown size={12} /></button>
+      <Button variant="quiet" size="sm" className="-ml-2.5" onClick={() => setSort(s => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : -1 }))}>{label}<ArrowUpDown size={12} /></Button>
     </th>
   )
   return (
@@ -51,8 +51,8 @@ export function DealsTable({ pageSize = PAGE }: { pageSize?: number }) {
       <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
         <span>Halaman {cur + 1} dari {pages}</span>
         <div className="flex gap-2">
-          <button disabled={cur === 0} onClick={() => setPage(cur - 1)} className="rounded border px-2 py-1 disabled:opacity-40 dark:border-zinc-700">Sebelumnya</button>
-          <button disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)} className="rounded border px-2 py-1 disabled:opacity-40 dark:border-zinc-700">Berikutnya</button>
+          <Button variant="ghost" size="sm" disabled={cur === 0} onClick={() => setPage(cur - 1)}>Sebelumnya</Button>
+          <Button variant="ghost" size="sm" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)}>Berikutnya</Button>
         </div>
       </div>
       {edit && <DealForm deal={edit} onClose={() => setEdit(null)} />}
