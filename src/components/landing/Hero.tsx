@@ -10,9 +10,9 @@ export function Hero() {
       {/* grid cells (24px) match the container padding, so lines land on content edges */}
       <Container className="relative">
         <div aria-hidden className="pattern pattern-grid pattern-hole bottom-auto h-[640px] [--pat-x:24px] [--pat-y:0px]" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center pt-24 pb-16 text-center">
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center pt-16 pb-12 text-center md:pt-24 md:pb-16">
           <p className="rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">Manajemen proyek untuk tim produk</p>
-          <h1 className="mt-6 text-5xl font-semibold tracking-tight text-balance md:text-6xl">Rencanakan, kerjakan, rilis. Tanpa kehilangan jejak.</h1>
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">Rencanakan, kerjakan, rilis. Tanpa kehilangan jejak.</h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground text-pretty">Rangka menyatukan papan kerja, tugas, dan laporan sprint dalam satu tempat yang cepat dan tenang, supaya tim fokus mengirim, bukan mengurus alat.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" render={<Link to="/app" />} nativeButton={false}>Mulai gratis <ArrowRight /></Button>

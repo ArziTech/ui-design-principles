@@ -12,7 +12,8 @@ Goal: ship interfaces that look intentional, not AI-generated; avoid known pitfa
 2. Implement following the rules in those references. Use the project's stack (React 19, Tailwind 4, lucide-react).
 3. Before finishing, run the checklist at the bottom and fix any violation.
 4. Verify, don't assume: run `npx tsc -b` and `npx vite build`; for Tailwind arbitrary variants/values, grep the built CSS to confirm the class was generated; check the behavior in a browser when it is interactive (hover, drag, animation).
-5. When using a library (animation, drag-and-drop, etc.), look up its current docs first and prefer small hooks over new dependencies unless the feature needs one.
+5. This project uses shadcn (base-nova / Base UI). Customize shadcn components once in `src/components/ui` (press, shadow-raised, 44px hit area, concentric radius) instead of per-use class strings; see `AGENT.md`.
+6. When using a library (animation, drag-and-drop, etc.), look up its current docs first and prefer small hooks over new dependencies unless the feature needs one.
 
 ## References
 | Topic | File | Read when |
