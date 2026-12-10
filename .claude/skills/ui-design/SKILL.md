@@ -7,12 +7,14 @@ description: Use when building, changing, or reviewing any UI (components, pages
 
 Goal: ship interfaces that look intentional, not AI-generated; avoid known pitfalls; follow principles instead of guessing.
 
+> Examples are written for React + Tailwind CSS 4 (+ shadcn / Base UI, dnd-kit). The rules themselves are framework-agnostic. File paths such as `src/...` and the phrase "this project" in the references point to the reference app on the `dev` branch of this repository; adapt them to your codebase.
+
 ## Workflow
 1. Before writing UI, read the reference(s) below that match the element you are building.
-2. Implement following the rules in those references. Use the project's stack (React 19, Tailwind 4, lucide-react).
+2. Implement following the rules in those references. Use the project's own stack and component library.
 3. Before finishing, run the checklist at the bottom and fix any violation.
-4. Verify, don't assume: run `npx tsc -b` and `npx vite build`; for Tailwind arbitrary variants/values, grep the built CSS to confirm the class was generated; check the behavior in a browser when it is interactive (hover, drag, animation).
-5. This project uses shadcn (base-nova / Base UI). Customize shadcn components once in `src/components/ui` (press, shadow-raised, 44px hit area, concentric radius) instead of per-use class strings; see `AGENT.md`.
+4. Verify, don't assume: run the project's typecheck, lint and build; for Tailwind arbitrary variants/values, grep the built CSS to confirm the class was generated; check the behavior in a browser when it is interactive (hover, drag, animation).
+5. If the project uses shadcn or another component library, customize the shared components once (press feedback, `shadow-raised`, 44px hit area, concentric radius) instead of repeating class strings at each use.
 6. When using a library (animation, drag-and-drop, etc.), look up its current docs first and prefer small hooks over new dependencies unless the feature needs one.
 
 ## References
