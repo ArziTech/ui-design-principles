@@ -1,0 +1,40 @@
+---
+name: ui-design
+description: Use when building, changing, or reviewing any UI (components, pages, layouts, navigation, styling). Guides toward polished, non-generic interfaces that avoid common mistakes and follow established design and interaction principles.
+---
+
+# UI Design
+
+Goal: ship interfaces that look intentional, not AI-generated; avoid known pitfalls; follow principles instead of guessing.
+
+## Workflow
+1. Before writing UI, read the reference(s) below that match the element you are building.
+2. Implement following the rules in those references. Use the project's stack (React 19, Tailwind 4, lucide-react).
+3. Before finishing, run the checklist at the bottom and fix any violation.
+4. Verify, don't assume: run `npx tsc -b` and `npx vite build`; for Tailwind arbitrary variants/values, grep the built CSS to confirm the class was generated; check the behavior in a browser when it is interactive (hover, drag, animation).
+5. When using a library (animation, drag-and-drop, etc.), look up its current docs first and prefer small hooks over new dependencies unless the feature needs one.
+
+## References
+| Topic | File | Read when |
+|---|---|---|
+| Interaction hit areas | `references/interaction-hit-areas.md` | Nav lists, sidebars, menus, any list of links/buttons separated by `gap` |
+| Tap target size | `references/tap-target-size.md` | Icon buttons, close/menu/toggle controls, any small clickable element |
+| Drag and drop | `references/drag-and-drop.md` | Kanban boards, sortable lists, any reorder/move-by-dragging |
+| Radius and spacing | `references/radius-and-spacing.md` | Any card, panel, badge, input, button; setting padding/gap/margin/radius |
+| Depth and surfaces | `references/depth-and-surfaces.md` | Cards, modals, menus, popovers, dark mode, shadows, layer hierarchy |
+| Color balance | `references/color-balance.md` | Choosing/using colors, accents, badges, charts, buttons |
+| Microinteractions | `references/microinteractions.md` | Buttons, tabs, counters, cards, sorting, drag/drop, undo, any state change or transition |
+
+## Common-mistakes checklist
+- [ ] Lists of interactive items with `gap`: is the gap covered by the items' hit area? (no hover flicker, no dead clicks)
+- [ ] Icon buttons: is the hit area at least 44×44px (icon stays small, padding grows)? Do adjacent targets not overlap?
+- [ ] State changes (press, tabs, counters, sort, delete/undo): animated, snappy (<~300ms), interruptible, `tabular-nums` on changing numbers?
+- [ ] Hover-revealed UI also on `:focus-visible`; `prefers-reduced-motion` honored; pointer-only effects gated to fine pointers?
+- [ ] Drag and drop: siblings shift live, cancel reverts, order persists, touch + keyboard work, whole card draggable with interactive children still usable, non-drag alternative kept?
+- [ ] After enlarging/changing a control: did layout height change? Are absolutely-positioned neighbours (badges) re-anchored?
+- [ ] Changing numbers are tweened from numeric values (never from preformatted strings); list reorders animate (FLIP) instead of snapping?
+- [ ] Nested rounded elements: inner radius = `max(0, outer − padding)`? Spacing only on the 4px scale (no arbitrary `[13px]`)?
+- [ ] Depth: overlays use ambient + contact + edge-highlight shadows; dark surfaces step lighter per layer (base → primary → elevated → overlay)?
+- [ ] Color: ~60% dominant / ~30% secondary / ~10% accent; one main accent, status colors only where meaningful?
+
+(Add items here as new references are added.)

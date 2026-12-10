@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { --raised: 0 24px 48px -12px #00000026, 0 2px 4px #0000001a, inset 0 1px 0 #ffffffcc; --grid: #e5e7eb; --axis: #6b7280; --tip-bg: #fff; --tip-bd: #e5e7eb; --tip-fg: #111827; }
+.dark { --raised: 0 24px 48px -12px #00000073, 0 2px 4px #00000099, inset 0 1px 0 #ffffff14; --grid: #27272a; --axis: #a1a1aa; --tip-bg: #18181b; --tip-bd: #3f3f46; --tip-fg: #f4f4f5; }
+body { @apply bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased; font-family: system-ui, sans-serif; }
+
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+.animate-slide-in { animation: slide-in .25s ease-out; }
+.animate-fade-in { animation: fade-in .15s ease-out; }
+.animate-pop-in { animation: pop-in .15s ease-out; }
+
+@keyframes icon-in { from { opacity: 0; transform: rotate(-45deg) scale(.7); } }
+.animate-icon-in { animation: icon-in .3s ease-out; }
+@utility press { transition: transform .12s ease-out; &:active { transform: scale(.96); } }
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@keyframes row-in { from { grid-template-rows: 0fr; opacity: 0; } }
+.animate-row-in { animation: row-in .2s ease-out; }
+@utility shadow-raised { box-shadow: var(--raised); }
