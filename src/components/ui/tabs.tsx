@@ -58,7 +58,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 }
 
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
-  return <TabsPrimitive.Panel data-slot="tabs-content" className={cn("flex-1 text-sm outline-none", className)} {...props} />
+  return <TabsPrimitive.Panel data-slot="tabs-content" className={cn("flex-1 text-sm outline-none transition-[opacity,translate] duration-300 ease-out data-starting-style:opacity-0 motion-safe:data-starting-style:data-[activation-direction=right]:translate-x-3 motion-safe:data-starting-style:data-[activation-direction=left]:-translate-x-3", className)} {...props} />
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }

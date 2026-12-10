@@ -167,6 +167,8 @@
   .pattern-fade-top { mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 15%, transparent 75%); }
   .pattern-fade-end { mask-image: linear-gradient(to left, #000 10%, transparent 85%); }
   .pattern-fade-start { mask-image: linear-gradient(to right, #000 10%, transparent 85%); }
+  /* fade from the top AND clear a hole behind the headline so text never fights the pattern */
+  .pattern-hole { mask-image: radial-gradient(ellipse 90% 100% at 50% 0%, #000 20%, transparent 80%), radial-gradient(ellipse 42% 34% at 50% 38%, transparent 55%, #000 100%); mask-composite: intersect; }
   .pattern-fade-ellipse { mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%); }
 }
 
