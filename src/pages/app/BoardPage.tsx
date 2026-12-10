@@ -13,7 +13,7 @@ type Cols = Record<Status, number[]>
 
 function Column({ id, children }: { id: Status; children: ReactNode }) {
   const { ref, isDropTarget } = useDroppable({ id, type: 'column', accept: ['item'], collisionPriority: CollisionPriority.Low })
-  return <div ref={ref} className={cn('flex min-h-48 flex-col rounded-xl p-2 transition-colors', isDropTarget ? 'bg-primary/10 ring-2 ring-primary/40' : 'bg-muted/60')}>{children}</div>
+  return <div ref={ref} className={cn('flex max-h-[calc(100svh-16rem)] min-h-72 flex-col rounded-xl p-2 transition-colors', isDropTarget ? 'bg-primary/10 ring-2 ring-primary/40' : 'bg-muted/60')}>{children}</div>
 }
 
 /** Whole card is the drag target; interactive children (the select) never start a drag. */
@@ -64,9 +64,13 @@ export default function BoardPage() {
           live.current = null
           setCols(null)
           const src = e.operation.source
-          if (e.canceled || !c || !src || !isSortable(src) || src.group == null) return
-          const status = src.group as Status
-          actions.placeTask(Number(src.id), status, c[status][src.index + 1] ?? null)
+          if (e.canceled || !c || !src || !isSortable(src)) return
+          // Read the final position from our own live columns: `src.group` is not updated when the pointer
+          // is over a column (gap, header, empty area) instead of a card, which made those drops snap back.
+          const id = Number(src.id)
+          const status = statuses.find(s => c[s.id].includes(id))?.id
+          if (!status) return
+          actions.placeTask(id, status, c[status][c[status].indexOf(id) + 1] ?? null)
         }}
       >
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -77,7 +81,7 @@ export default function BoardPage() {
                 <div className="mb-2 flex items-center justify-between px-1 py-1 text-sm font-medium">
                   <span>{s.label}</span><span className="tabular-nums text-muted-foreground">{list.length}</span>
                 </div>
-                <div className="flex flex-1 flex-col gap-2">
+                <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain pb-1 [scrollbar-width:thin]">
                   {list.map((t, i) => <TaskCard key={t.id} task={t} index={i} project={project === 'all' ? projectName(t.project) : undefined} />)}
                   {list.length === 0 && (
                     <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-lg border border-dashed px-3 py-6 text-xs text-muted-foreground">

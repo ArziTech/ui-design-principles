@@ -17,6 +17,11 @@ Used in `src/components/dashboard/PipelineBoard.tsx` (kanban, multiple columns).
 - Columns: `useDroppable({ id, type: 'column', accept: ['item'], collisionPriority: CollisionPriority.Low })` so empty columns accept drops and items win collisions. Use `isDropTarget` for the highlight.
 - Persist order, not just column: the store action takes `(id, column, beforeId)` and inserts at that position (`deal/place`), otherwise a within-column reorder snaps back after drop.
 
+## Pitfalls found in practice
+- **Read the final position from your own live state, not from `source.group`/`source.index`.** When the pointer is over a *column* (gap between cards, column header, empty area) instead of a card, `source.group` is not updated, so committing it made those drops snap back to the old column. In `onDragEnd` find the column that contains the id in the live columns (`statuses.find(s => live[s.id].includes(id))`) and use its index for `beforeId`.
+- **Keep every drop area inside the viewport.** Equal-height columns that grow with their content (1000px+) force page scroll while dragging and make "drop at the bottom" hard. Cap the column (`max-h-[calc(100svh-16rem)]`) and scroll its card list (`overflow-y-auto`, `min-h-0`, `overscroll-contain`) so headers, gaps and empty areas are always reachable.
+- Verify drops at all target kinds, not just "on top of a card": gap between cards, column header, empty area, in-column reorder, empty column.
+
 ## Details that matter
 - **Prefer the whole card as the drag target** (no separate grip icon): a visible handle adds clutter and a second hit area to manage. dnd-kit's default `PointerSensor` does not start a drag from interactive children (`button`, `select`, `input`, `a`), so controls inside the card keep working. Consequently don't make the card's main text a `<button>` (it would block dragging from there): make the card itself the click/Enter target (`role="button"`, `tabIndex={0}`, `onClick` ignoring `select`, `onKeyDown` Enter) and use `cursor-grab active:cursor-grabbing`. Don't add `aria-label` to a card that contains other controls (it hides its content from screen readers).
 - Use a separate handle (`handleRef` + `touch-none` + 44px hit area) only when most of the card is interactive (e.g. rich forms inside).
